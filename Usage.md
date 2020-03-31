@@ -32,3 +32,9 @@ If you want to load a specific implementation (like MTJ, OjAlgo, EJML, ...), you
 </dependency>
 ```
 
+# Using Jeometry and specific implementations
+If you are using Jeometry and its standard implementation (jeometry-simple), there is no specific need in order to use the provided interfaces. You can have a look to [Get started](XXX) in order to see how to use the interfaces.
+
+If you are using a specific implementation of Jeometry (MTJ, OjAlgo, EJML, ...), you have to specify explicitely the implementation to use. For that there is 2 ways:
+
+## Setting the Jeometry implementation as a Java property
