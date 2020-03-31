@@ -5,7 +5,7 @@ This library is dedicated to mathematics (with a particular focus on matrices) a
 
 This wiki describes various usages of the library.
 
-1. Integrating Jeometry to a Maven project
+1. [Integrating Jeometry to a Maven project](Usage)
 2. Mathematics
 3. Points and points containers
 4. Mesh
