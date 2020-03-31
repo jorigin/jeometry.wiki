@@ -2,7 +2,7 @@
 
 ***
 
-Using Jeometry within your MAven project can be done by adding the followind dependencies to your POM file within the `<dependencies>` section:
+Using Jeometry within your Maven project can be done by adding the followind dependencies to your POM file within the `<dependencies>` section:
 
 ```xml
 <!-- The Jeometry API that contains all interfaces -->
@@ -24,7 +24,7 @@ The `<dependencies>` value has to be set to the version you need.
 If you want to load a specific implementation (like MTJ, OjAlgo, EJML, ...), you can add the specific dependency to your POM file, for example:
 
 ```xml
-<!-- The Jeometry MTJimplementation -->
+<!-- The Jeometry MTJ implementation -->
 <dependency>
   <groupId>org.jorigin</groupId>
   <artifactId>jeometry-mtj</artifactId>
