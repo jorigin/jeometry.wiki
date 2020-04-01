@@ -85,11 +85,108 @@ public class MatrixCreationSample {
 }
 ```
 #### Operations
-Standard operations on matrices are implemented. Most common operations are:
-1. Querying matrix data (dimensions, values)
-2. Addition / subtraction
-3. Multiplication
-4. Transposition / inversion
+Standard operations on matrices are implemented. The first operations are related to matrix data access as illustrated within the following example:
+
+```java
+package org.jeometry.sample.math;
+
+import org.jeometry.factory.JeometryFactory;
+import org.jeometry.math.Matrix;
+
+/**
+ * Matrix operations samples.
+ */
+public class MatrixDataOperationsSample {
+
+	/**
+	 * The main method.
+	 * @param args the program arguments
+	 */
+	public static void main(String[] args) {
+		
+		
+		//Matrix creation using 2D array
+		double[][] bdata = new double[][] {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}};
+				
+		Matrix a = JeometryFactory.createMatrix(bdata);
+		
+		// Matrix creation using dimension 
+		Matrix b = JeometryFactory.createMatrix(4, 3);
+		
+		// Display matrix dimension
+		System.out.println("A["+a.getRowsCount()+"x"+a.getColumnsCount()+"]");
+		
+		// Get matrix value
+		System.out.println("A[2x3] = "+a.getValue(2, 3));
+
+		// Set matrix value
+		for(int row = 0; row < b.getRowsCount(); row++) {
+			for(int col = 0; col < b.getColumnsCount(); col++) {
+				b.setValue(row, col, row*col);
+			}
+		}
+	}
+}
+```
+Mathematical operations on matrices are also available. There is 3 groups of operations:
+1. Addition / subtraction
+2. Multiplication
+3. Transposition / inversion
+
+```java
+package org.jeometry.sample.math;
+
+import org.jeometry.factory.JeometryFactory;
+import org.jeometry.math.Matrix;
+
+/**
+ * Matrix mathematical operations sample.
+ */
+public class MatrixMathOperationsSample {
+
+	/**
+	 * The main method.
+	 * @param args the program arguments
+	 */
+	public static void main(String[] args) {
+				
+		Matrix a = JeometryFactory.createMatrix(new double[][] {
+			{ 3.45692302, -1.36528596,    1.3685204, -459.0254136},
+			{22.65974148,  0.00698741,    8.1269853,   23.5410397},
+			{12.87456921, -3.12586921,   11.3685214,  -33.2154242},
+			{36.25697942, -3.01127952, 6984.3652127,   12.6985412}
+		});
+				
+		Matrix b = JeometryFactory.createMatrix(new double[][] {{6, 5, 4, 1}, {9, 8, 7, 2}, {3, 2, 1, 5}, {10, 11, 12, 4}});
+		
+		// Add the scalar 5.0 to all matrix cells
+		Matrix ap = a.add(5.0);
+		
+		// Create a new matrix where each cell is the addition of the corresponding
+		// cells from matrix a and b
+		Matrix apb = a.add(b);
+		
+		// Subtract the scalar 4.0 from all matrix cells
+		Matrix am = a.subtract(4.0);
+		
+		// Create a new matrix where each cell is the subtraction of the corresponding
+		// cells from matrix a and b
+		Matrix amb = a.subtract(b);
+		
+		// Multiply all matrix cells by the scalar 2.0
+		Matrix ax = a.multiply(2.0);
+		
+		// The standard matrix product a x b
+		Matrix axb = a.multiply(amb);
+		
+		// Transpose the matrix
+		Matrix t = a.transpose();
+		
+		// Invert the matrix
+		Matrix i = a.invert();
+	}
+}
+```
 
 All operations propose different ways of use. In most of the case, for a specific operation, 3 methods are available:
 * A method that return the result as a new object
