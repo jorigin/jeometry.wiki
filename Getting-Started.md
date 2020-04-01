@@ -45,6 +45,7 @@ A matrix can be instantiated following different ways:
 2. by initializing with a 2D double array
 3. by copying an existing matrix
 4. by initializing with a linear double array (using row / column order)
+
 The following sample illustrates all possible ways.
 ```java
 package org.jeometry.sample.math;
